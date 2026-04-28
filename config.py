@@ -15,9 +15,9 @@ YELLOW = (255, 255, 0)
 BLUE = (0, 0, 255)
 
 DIFFICULTY_SPEED = {
-    'easy': 8,
-    'medium': 12,
-    'hard': 16
+    'easy': 5,
+    'medium': 7,
+    'hard': 10
 }
 
 SPEED_INCREASE = 0.5

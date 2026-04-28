@@ -5,6 +5,28 @@ from config import (
 )
 from database import get_top_scores, get_high_score
 
+def get_font(size):
+    try:
+        font = pygame.font.SysFont(None, size)
+        test_surface = font.render('Test', True, WHITE)
+        if test_surface.get_width() > 0:
+            return font
+    except:
+        pass
+    
+    try:
+        font_names = ['arial', 'calibri', 'timesnewroman', 'couriernew']
+        for name in font_names:
+            try:
+                font = pygame.font.SysFont(name, size)
+                return font
+            except:
+                continue
+    except:
+        pass
+    
+    return get_font( size)
+
 class StartPage:
     def __init__(self):
         self.selected_difficulty = 'medium'
@@ -49,12 +71,12 @@ class StartPage:
     def draw(self, screen):
         screen.fill(BLACK)
         
-        title_font = pygame.font.Font(None, 80)
+        title_font = get_font(80)
         title_text = title_font.render('贪吃蛇', True, GREEN)
         title_rect = title_text.get_rect(center=(WINDOW_WIDTH // 2, 80))
         screen.blit(title_text, title_rect)
         
-        subtitle_font = pygame.font.Font(None, 30)
+        subtitle_font = get_font(30)
         subtitle_text = subtitle_font.render('选择难度并点击开始游戏', True, WHITE)
         subtitle_rect = subtitle_text.get_rect(center=(WINDOW_WIDTH // 2, 140))
         screen.blit(subtitle_text, subtitle_rect)
@@ -64,14 +86,14 @@ class StartPage:
         high_score_rect = high_score_text.get_rect(center=(WINDOW_WIDTH // 2, 180))
         screen.blit(high_score_text, high_score_rect)
         
-        header_font = pygame.font.Font(None, 36)
+        header_font = get_font(36)
         header_text = header_font.render('排行榜 Top 10', True, BLUE)
         header_rect = header_text.get_rect(center=(WINDOW_WIDTH // 2, 220))
         screen.blit(header_text, header_rect)
         
         scores = get_top_scores(10)
-        list_font = pygame.font.Font(None, 24)
-        header_font = pygame.font.Font(None, 28)
+        list_font = get_font(24)
+        header_font = get_font(28)
         start_list_y = 260
         
         col_x0 = WINDOW_WIDTH // 2 - 280
@@ -112,7 +134,7 @@ class StartPage:
                 time_text = list_font.render(play_time, True, GRAY)
                 screen.blit(time_text, (col_x3, y))
         
-        instruction_font = pygame.font.Font(None, 22)
+        instruction_font = get_font( 22)
         inst_text = instruction_font.render('方向键:移动 | 空格:暂停', True, GRAY)
         inst_rect = inst_text.get_rect(center=(WINDOW_WIDTH // 2, WINDOW_HEIGHT - 40))
         screen.blit(inst_text, inst_rect)
@@ -135,7 +157,7 @@ class StartPage:
             pygame.draw.rect(screen, color, (btn['x'], btn['y'], btn['width'], btn['height']))
             pygame.draw.rect(screen, WHITE, (btn['x'], btn['y'], btn['width'], btn['height']), 2)
             
-            btn_font = pygame.font.Font(None, 32)
+            btn_font = get_font( 32)
             btn_text = btn_font.render(btn['text'], True, BLACK)
             btn_text_rect = btn_text.get_rect(center=(btn['x'] + btn['width'] // 2, btn['y'] + btn['height'] // 2))
             screen.blit(btn_text, btn_text_rect)
@@ -170,7 +192,7 @@ class GamePage:
         pygame.draw.rect(screen, (200, 0, 0),
                         (food_x * GRID_SIZE + 2, food_y * GRID_SIZE + 2, GRID_SIZE - 5, GRID_SIZE - 5))
         
-        score_font = pygame.font.Font(None, 36)
+        score_font = get_font( 36)
         score_text = score_font.render(f'分数: {game_state.score}', True, WHITE)
         screen.blit(score_text, (10, 10))
         
@@ -178,7 +200,7 @@ class GamePage:
         high_score_rect = high_score_text.get_rect(right=WINDOW_WIDTH - 10, top=10)
         screen.blit(high_score_text, high_score_rect)
         
-        speed_font = pygame.font.Font(None, 24)
+        speed_font = get_font( 24)
         speed_text = speed_font.render(f'速度: {game_state.current_speed:.1f}', True, GRAY)
         screen.blit(speed_text, (10, 50))
         
@@ -186,12 +208,12 @@ class GamePage:
         screen.blit(diff_text, (10, 80))
         
         if game_state.is_paused:
-            pause_font = pygame.font.Font(None, 72)
+            pause_font = get_font( 72)
             pause_text = pause_font.render('暂停', True, YELLOW)
             pause_rect = pause_text.get_rect(center=(WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2))
             screen.blit(pause_text, pause_rect)
             
-            hint_font = pygame.font.Font(None, 36)
+            hint_font = get_font( 36)
             hint_text = hint_font.render('按空格键继续', True, WHITE)
             hint_rect = hint_text.get_rect(center=(WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2 + 50))
             screen.blit(hint_text, hint_rect)
@@ -241,18 +263,18 @@ class GameOverPage:
     def draw(self, screen, score):
         screen.fill(BLACK)
         
-        title_font = pygame.font.Font(None, 72)
+        title_font = get_font( 72)
         title_text = title_font.render('游戏结束', True, RED)
         title_rect = title_text.get_rect(center=(WINDOW_WIDTH // 2, 100))
         screen.blit(title_text, title_rect)
         
-        score_font = pygame.font.Font(None, 48)
+        score_font = get_font( 48)
         score_text = score_font.render(f'最终得分: {score}', True, YELLOW)
         score_rect = score_text.get_rect(center=(WINDOW_WIDTH // 2, 180))
         screen.blit(score_text, score_rect)
         
         if not self.saved:
-            name_label_font = pygame.font.Font(None, 36)
+            name_label_font = get_font( 36)
             name_label = name_label_font.render('输入你的名字:', True, WHITE)
             name_label_rect = name_label.get_rect(center=(WINDOW_WIDTH // 2, 250))
             screen.blit(name_label, name_label_rect)
@@ -267,18 +289,18 @@ class GameOverPage:
             pygame.draw.rect(screen, BLACK,
                            (input_box_x, input_box_y, input_box_width, input_box_height))
             
-            name_font = pygame.font.Font(None, 32)
+            name_font = get_font( 32)
             name_display = self.player_name + '_' if self.name_input_active else self.player_name
             name_text = name_font.render(name_display, True, GREEN)
             name_text_rect = name_text.get_rect(center=(WINDOW_WIDTH // 2, input_box_y + input_box_height // 2))
             screen.blit(name_text, name_text_rect)
             
-            hint_font = pygame.font.Font(None, 24)
+            hint_font = get_font( 24)
             hint_text = hint_font.render('按 Enter 确认输入', True, GRAY)
             hint_rect = hint_text.get_rect(center=(WINDOW_WIDTH // 2, 350))
             screen.blit(hint_text, hint_rect)
         else:
-            saved_font = pygame.font.Font(None, 36)
+            saved_font = get_font( 36)
             saved_text = saved_font.render('分数已保存!', True, GREEN)
             saved_rect = saved_text.get_rect(center=(WINDOW_WIDTH // 2, 300))
             screen.blit(saved_text, saved_rect)
@@ -292,7 +314,7 @@ class GameOverPage:
             pygame.draw.rect(screen, color, (btn['x'], btn['y'], btn['width'], btn['height']))
             pygame.draw.rect(screen, WHITE, (btn['x'], btn['y'], btn['width'], btn['height']), 2)
             
-            btn_font = pygame.font.Font(None, 28)
+            btn_font = get_font( 28)
             btn_text = btn_font.render(btn['text'], True, BLACK)
             btn_text_rect = btn_text.get_rect(center=(btn['x'] + btn['width'] // 2, btn['y'] + btn['height'] // 2))
             screen.blit(btn_text, btn_text_rect)
