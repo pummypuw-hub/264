@@ -8,6 +8,7 @@ from pages import StartPage, GamePage, GameOverPage
 class Game:
     def __init__(self):
         pygame.init()
+        pygame.font.init()
         pygame.display.set_caption('贪吃蛇游戏')
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         self.clock = pygame.time.Clock()
