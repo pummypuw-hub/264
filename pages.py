@@ -71,21 +71,37 @@ class StartPage:
         
         scores = get_top_scores(10)
         list_font = pygame.font.Font(None, 24)
+        header_font = pygame.font.Font(None, 28)
         start_list_y = 260
+        
+        col_x0 = WINDOW_WIDTH // 2 - 280
+        col_x1 = WINDOW_WIDTH // 2 - 200
+        col_x2 = WINDOW_WIDTH // 2 - 50
+        col_x3 = WINDOW_WIDTH // 2 + 100
+        
+        rank_header = header_font.render('排名', True, BLUE)
+        screen.blit(rank_header, (col_x0, start_list_y))
+        
+        name_header = header_font.render('玩家', True, BLUE)
+        screen.blit(name_header, (col_x1, start_list_y))
+        
+        score_header = header_font.render('分数', True, BLUE)
+        screen.blit(score_header, (col_x2, start_list_y))
+        
+        time_header = header_font.render('时间', True, BLUE)
+        screen.blit(time_header, (col_x3, start_list_y))
+        
+        start_list_y += 35
         
         if not scores:
             empty_text = list_font.render('暂无记录', True, GRAY)
             empty_rect = empty_text.get_rect(center=(WINDOW_WIDTH // 2, start_list_y + 20))
             screen.blit(empty_text, empty_rect)
         else:
-            col_x1 = WINDOW_WIDTH // 2 - 200
-            col_x2 = WINDOW_WIDTH // 2 - 50
-            col_x3 = WINDOW_WIDTH // 2 + 100
-            
             for i, (name, score, play_time) in enumerate(scores):
                 y = start_list_y + i * 25
                 rank_text = list_font.render(f'{i + 1}.', True, WHITE)
-                screen.blit(rank_text, (col_x1 - 30, y))
+                screen.blit(rank_text, (col_x0, y))
                 
                 name_text = list_font.render(name, True, WHITE)
                 screen.blit(name_text, (col_x1, y))
@@ -106,7 +122,15 @@ class StartPage:
             is_hover = btn['x'] <= mouse_pos[0] <= btn['x'] + btn['width'] and btn['y'] <= mouse_pos[1] <= btn['y'] + btn['height']
             is_selected = btn['key'] == self.selected_difficulty
             
-            color = btn['color'] if is_hover or is_selected else DARK_GREEN if btn['key'] == 'easy' else GRAY
+            if is_hover or is_selected:
+                color = btn['color']
+            else:
+                if btn['key'] == 'easy':
+                    color = DARK_GREEN
+                elif btn['key'] == 'medium':
+                    color = (150, 150, 0)
+                else:
+                    color = (100, 0, 0)
             
             pygame.draw.rect(screen, color, (btn['x'], btn['y'], btn['width'], btn['height']))
             pygame.draw.rect(screen, WHITE, (btn['x'], btn['y'], btn['width'], btn['height']), 2)
